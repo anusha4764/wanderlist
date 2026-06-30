@@ -1,0 +1,241 @@
+@import url('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');
+
+.auth-page {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: auto;
+  background: #0a0014;
+}
+
+/* World map SVG background */
+.auth-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600'%3E%3Cpath fill='none' stroke='rgba(180,100,255,0.12)' stroke-width='0.8' d='M150,180 Q200,160 250,170 Q300,180 320,160 Q360,140 400,150 Q440,160 460,140 M480,130 Q520,120 560,130 Q600,140 640,125 Q680,110 720,120 Q760,130 800,115 Q840,100 880,110 M100,220 Q150,210 180,220 Q220,230 260,215 Q300,200 340,210 Q380,220 420,205 M500,200 Q550,190 600,200 Q650,210 700,195 Q750,180 800,190 Q850,200 900,185 Q950,170 1000,180 M200,280 Q250,265 300,275 Q350,285 400,270 Q450,255 500,265 Q550,275 600,260 Q650,245 700,255 Q750,265 800,250 Q850,235 900,245 M100,320 Q150,310 200,320 Q250,330 300,315 Q350,300 400,310 M600,300 Q650,290 700,300 Q750,310 800,295 Q850,280 900,290 Q950,300 1000,285 Q1050,270 1100,280 M150,380 Q200,365 250,375 Q300,385 350,370 Q400,355 450,365 Q500,375 550,360 Q600,345 650,355 Q700,365 750,350 Q800,335 850,345 Q900,355 950,340 M200,440 Q250,425 300,435 Q350,445 400,430 Q450,415 500,425 Q550,435 600,420 Q650,405 700,415 Q750,425 800,410 M50,500 Q100,485 150,495 Q200,505 250,490 Q300,475 350,485 Q400,495 450,480 Q500,465 550,475 Q600,485 650,470 Q700,455 750,465 Q800,475 850,460 Q900,445 950,455 Q1000,465 1050,450'/%3E%3Ccircle cx='200' cy='200' r='3' fill='rgba(200,120,255,0.25)'/%3E%3Ccircle cx='400' cy='250' r='2' fill='rgba(180,100,255,0.2)'/%3E%3Ccircle cx='650' cy='180' r='3' fill='rgba(220,140,255,0.3)'/%3E%3Ccircle cx='850' cy='220' r='2' fill='rgba(200,120,255,0.2)'/%3E%3Ccircle cx='950' cy='350' r='4' fill='rgba(180,100,255,0.25)'/%3E%3Ccircle cx='300' cy='380' r='2' fill='rgba(220,140,255,0.2)'/%3E%3Ccircle cx='750' cy='400' r='3' fill='rgba(200,120,255,0.25)'/%3E%3Ccircle cx='550' cy='300' r='2' fill='rgba(180,100,255,0.2)'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+/* Gradient orbs */
+.auth-bg-orb { position: absolute; border-radius: 50%; pointer-events: none; }
+
+.auth-bg-orb-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(139,0,255,0.35) 0%, rgba(100,0,200,0.15) 50%, transparent 70%);
+  top: -200px; left: -150px;
+  animation: orbFloat1 8s ease-in-out infinite;
+}
+
+.auth-bg-orb-2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(255,0,150,0.3) 0%, rgba(200,0,120,0.12) 50%, transparent 70%);
+  bottom: -150px; right: -100px;
+  animation: orbFloat2 10s ease-in-out infinite;
+}
+
+.auth-bg-orb-3 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(80,0,255,0.2) 0%, transparent 70%);
+  top: 40%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: orbFloat1 12s ease-in-out infinite reverse;
+}
+
+@keyframes orbFloat1 {
+  0%, 100% { transform: translate(0, 0); }
+  50%       { transform: translate(30px, -40px); }
+}
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(0, 0); }
+  50%       { transform: translate(-25px, 30px); }
+}
+
+/* Card */
+.auth-card {
+  background: rgba(20, 0, 40, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(180, 100, 255, 0.25);
+  border-radius: 24px;
+  padding: 32px 36px;
+  width: 100%;
+  max-width: 460px;
+  position: relative;
+  z-index: 1;
+  margin: auto;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.04) inset,
+    0 32px 80px rgba(0,0,0,0.6),
+    0 0 60px rgba(120,0,255,0.15);
+}
+
+.auth-header {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.auth-logo {
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(135deg, #7c3aed, #db2777);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  font-size: 1.4rem;
+  box-shadow: 0 8px 24px rgba(124,58,237,0.4);
+}
+
+.auth-card h1 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+  color: #ffffff;
+}
+
+.auth-card p {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.9rem;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 6px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.form-group input {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(180,100,255,0.2);
+  border-radius: 12px;
+  padding: 11px 14px;
+  color: #ffffff;
+  font-size: 0.9rem;
+  outline: none;
+  transition: all 0.2s;
+}
+.form-group input:focus {
+  border-color: rgba(180,100,255,0.6);
+  background: rgba(255,255,255,0.09);
+  box-shadow: 0 0 0 3px rgba(139,0,255,0.15);
+}
+
+.form-group input::placeholder { color: rgba(255,255,255,0.25); }
+
+/* Button */
+.auth-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #7c3aed, #db2777);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: all 0.25s;
+  letter-spacing: 0.3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.auth-btn:hover:not(:disabled)::before { opacity: 1; }
+.auth-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(139,0,255,0.45); }
+.auth-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* Links */
+.auth-link-row {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.4);
+}
+
+.auth-link-row a {
+  color: #c084fc;
+  font-weight: 700;
+  text-decoration: none;
+  margin-left: 4px;
+}
+.auth-link-row a:hover { color: #e879f9; text-decoration: underline; }
+
+/* PIN */
+.pin-inputs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 6px 0;
+}
+
+.pin-input {
+  width: 56px !important;
+  height: 56px !important;
+  text-align: center !important;
+  font-size: 1.4rem !important;
+  font-weight: 800 !important;
+  border-radius: 12px !important;
+  padding: 0 !important;
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+  color: rgba(255,255,255,0.3);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(180,100,255,0.2);
+}
+
+/* Forgot password link */
+.forgot-link {
+  display: block;
+  text-align: right;
+  color: #c084fc;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+.forgot-link:hover { color: #e879f9; }
